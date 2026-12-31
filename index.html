@@ -82,6 +82,7 @@
       padding: 24px 18px 72px;
     }
 
+    /* ── Top bar ── */
     .topbar {
       display: flex;
       align-items: center;
@@ -172,6 +173,7 @@
       color: #0b1220;
     }
 
+    /* ── Hero ── */
     .hero {
       position: relative;
       overflow: hidden;
@@ -253,6 +255,7 @@
       color: #dce8f5;
     }
 
+    /* ── Stats ── */
     .overview {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -285,6 +288,7 @@
       color: var(--ink);
     }
 
+    /* ── Progress bar ── */
     .progress-card {
       padding: 16px 18px;
       border-radius: var(--radius);
@@ -323,6 +327,7 @@
       transition: width .3s ease;
     }
 
+    /* ── Heatmap ── */
     .heatmap-wrap {
       padding: 18px 20px;
       border-radius: var(--radius);
@@ -385,6 +390,7 @@
 
     .legend-box.solved { background: var(--success); }
 
+    /* ── Guideline ── */
     .guideline {
       display: flex;
       gap: 12px;
@@ -414,6 +420,7 @@
       font-size: 13px;
     }
 
+    /* ── Toolbar ── */
     .toolbar {
       display: grid;
       grid-template-columns: minmax(180px, 1fr) 160px 160px;
@@ -449,6 +456,7 @@
       color: var(--muted);
     }
 
+    /* ── Categories / Stages ── */
     #categories {
       display: grid;
       gap: 10px;
@@ -691,6 +699,7 @@
 
     .footer strong { color: var(--ink-soft); }
 
+    /* ── Focus flash ── */
     .focus-flash {
       animation: flash 0.8s ease;
     }
@@ -700,6 +709,7 @@
       30% { background: var(--accent-soft); }
     }
 
+    /* ── Responsive ── */
     @media (max-width: 720px) {
       .shell { padding: 16px 12px 56px; }
       .hero { padding: 28px 22px; border-radius: 18px; }
@@ -841,9 +851,480 @@
   </main>
 
   <script>
-    /* PLACEHOLDER - full script continues in next update if truncated */
+    const groups = [
+      {
+        title: "1. 1D DP & State Transition",
+        subtitle: "dp[i], previous states, and state-machine transitions.",
+        items: [
+          { key: "ac-a", title: "A. Frog 1", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_a", level: "Core", note: "" },
+          { key: "ac-b", title: "B. Frog 2", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_b", level: "Core", note: "" },
+          { key: "ac-c", title: "C. Vacation", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_c", level: "Core", note: "" },
+          { key: "cs-1637", title: "Removing Digits", source: "CSES", url: "https://cses.fi/problemset/task/1637", level: "", note: "" },
+          { key: "cs-1746", title: "Array Description", source: "CSES", url: "https://cses.fi/problemset/task/1746", level: "", note: "" },
+          { key: "lc-climbing-stairs", title: "Climbing Stairs", source: "LeetCode", url: "https://leetcode.com/problems/climbing-stairs/", level: "Easy", note: "" },
+          { key: "lc-min-cost-climbing-stairs", title: "Min Cost Climbing Stairs", source: "LeetCode", url: "https://leetcode.com/problems/min-cost-climbing-stairs/", level: "Easy", note: "" },
+          { key: "lc-tribonacci", title: "N-th Tribonacci Number", source: "LeetCode", url: "https://leetcode.com/problems/n-th-tribonacci-number/", level: "Easy", note: "" },
+          { key: "lc-stock-cooldown", title: "Best Time to Buy and Sell Stock with Cooldown", source: "LeetCode", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/", level: "Medium", note: "State-machine DP: hold / sold / cooldown." },
+          { key: "lc-max-product-subarray", title: "Maximum Product Subarray", source: "LeetCode", url: "https://leetcode.com/problems/maximum-product-subarray/", level: "Medium", note: "Track both current maximum and minimum product." }
+        ]
+      },
+      {
+        title: "2. Grid DP",
+        subtitle: "2D states, obstacles, and paths from neighboring cells.",
+        items: [
+          { key: "ac-h", title: "H. Grid 1", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_h", level: "Core", note: "" },
+          { key: "ac-y", title: "Y. Grid 2", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_y", level: "Core", note: "" },
+          { key: "cs-1638", title: "Grid Paths I", source: "CSES", url: "https://cses.fi/problemset/task/1638", level: "", note: "" },
+          { key: "cs-3359", title: "Minimal Grid Path", source: "CSES", url: "https://cses.fi/problemset/task/3359", level: "", note: "Grid-path problem; its standard solution is not the usual simple right/down DP." },
+          { key: "lc-unique-paths", title: "Unique Paths", source: "LeetCode", url: "https://leetcode.com/problems/unique-paths/", level: "Medium", note: "" },
+          { key: "lc-unique-paths-ii", title: "Unique Paths II", source: "LeetCode", url: "https://leetcode.com/problems/unique-paths-ii/", level: "Medium", note: "" },
+          { key: "lc-minimum-path-sum", title: "Minimum Path Sum", source: "LeetCode", url: "https://leetcode.com/problems/minimum-path-sum/", level: "Medium", note: "" }
+        ]
+      },
+      {
+        title: "3. Knapsack, Subset Sum & Coin DP",
+        subtitle: "0/1 vs unbounded knapsack, subset reachability, minimum coins, and counting ways.",
+        items: [
+          { key: "ac-d", title: "D. Knapsack 1", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_d", level: "Core", note: "" },
+          { key: "ac-e", title: "E. Knapsack 2", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_e", level: "Core", note: "" },
+          { key: "ac-m", title: "M. Candies", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_m", level: "Core", note: "Bounded counting / prefix-sum optimized knapsack." },
+          { key: "cs-1634", title: "Minimizing Coins", source: "CSES", url: "https://cses.fi/problemset/task/1634", level: "", note: "" },
+          { key: "cs-1635", title: "Coin Combinations I", source: "CSES", url: "https://cses.fi/problemset/task/1635", level: "", note: "" },
+          { key: "cs-1636", title: "Coin Combinations II", source: "CSES", url: "https://cses.fi/problemset/task/1636", level: "", note: "" },
+          { key: "cs-1158", title: "Book Shop", source: "CSES", url: "https://cses.fi/problemset/task/1158", level: "", note: "" },
+          { key: "cs-1745", title: "Money Sums", source: "CSES", url: "https://cses.fi/problemset/task/1745", level: "", note: "" },
+          { key: "cs-1093", title: "Two Sets II", source: "CSES", url: "https://cses.fi/problemset/task/1093", level: "", note: "" },
+          { key: "lc-coin-change", title: "Coin Change", source: "LeetCode", url: "https://leetcode.com/problems/coin-change/", level: "Medium", note: "" },
+          { key: "lc-coin-change-ii", title: "Coin Change II", source: "LeetCode", url: "https://leetcode.com/problems/coin-change-ii/", level: "Medium", note: "" },
+          { key: "lc-last-stone-weight-ii", title: "Last Stone Weight II", source: "LeetCode", url: "https://leetcode.com/problems/last-stone-weight-ii/", level: "Medium", note: "" },
+          { key: "lc-target-sum", title: "Target Sum", source: "LeetCode", url: "https://leetcode.com/problems/target-sum/", level: "Medium", note: "" },
+          { key: "lc-partition-equal-subset-sum", title: "Partition Equal Subset Sum", source: "LeetCode", url: "https://leetcode.com/problems/partition-equal-subset-sum/", level: "Medium", note: "" },
+          { key: "lc-perfect-squares", title: "Perfect Squares", source: "LeetCode", url: "https://leetcode.com/problems/perfect-squares/", level: "Medium", note: "" },
+          { key: "lc-integer-break", title: "Integer Break", source: "LeetCode", url: "https://leetcode.com/problems/integer-break/", level: "Medium", note: "" },
+          { key: "lc-combination-sum-iv", title: "Combination Sum IV", source: "LeetCode", url: "https://leetcode.com/problems/combination-sum-iv/", level: "Medium", note: "" }
+        ]
+      },
+      {
+        title: "4. String DP, LCS & Edit Distance",
+        subtitle: "Prefix-pair states, subsequence counting, matching, and string construction.",
+        items: [
+          { key: "ac-f", title: "F. LCS", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_f", level: "Core", note: "" },
+          { key: "cs-3403", title: "Longest Common Subsequence", source: "CSES", url: "https://cses.fi/problemset/task/3403", level: "", note: "" },
+          { key: "cs-1639", title: "Edit Distance", source: "CSES", url: "https://cses.fi/problemset/task/1639", level: "", note: "" },
+          { key: "lc-longest-common-subsequence", title: "Longest Common Subsequence", source: "LeetCode", url: "https://leetcode.com/problems/longest-common-subsequence/", level: "Medium", note: "" },
+          { key: "lc-edit-distance", title: "Edit Distance", source: "LeetCode", url: "https://leetcode.com/problems/edit-distance/", level: "Medium", note: "" },
+          { key: "lc-decode-ways", title: "Decode Ways", source: "LeetCode", url: "https://leetcode.com/problems/decode-ways/", level: "Medium", note: "" },
+          { key: "lc-word-break", title: "Word Break", source: "LeetCode", url: "https://leetcode.com/problems/word-break/", level: "Medium", note: "" },
+          { key: "lc-interleaving-string", title: "Interleaving String", source: "LeetCode", url: "https://leetcode.com/problems/interleaving-string/", level: "Medium", note: "" },
+          { key: "lc-distinct-subsequences", title: "Distinct Subsequences", source: "LeetCode", url: "https://leetcode.com/problems/distinct-subsequences/", level: "Hard", note: "" },
+          { key: "lc-regex-matching", title: "Regular Expression Matching", source: "LeetCode", url: "https://leetcode.com/problems/regular-expression-matching/", level: "Hard", note: "" }
+        ]
+      },
+      {
+        title: "5. LIS & Sequence DP",
+        subtitle: "Increasing subsequences and sequence-based state transitions.",
+        items: [
+          { key: "ac-q", title: "Q. Flowers", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_q", level: "Core", note: "LIS-style DP with an efficient data structure." },
+          { key: "cs-1145", title: "Increasing Subsequence", source: "CSES", url: "https://cses.fi/problemset/task/1145", level: "", note: "" },
+          { key: "cs-1748", title: "Increasing Subsequence II", source: "CSES", url: "https://cses.fi/problemset/task/1748", level: "", note: "" },
+          { key: "cs-3314", title: "Mountain Range", source: "CSES", url: "https://cses.fi/problemset/task/3314", level: "", note: "" },
+          { key: "lc-lis", title: "Longest Increasing Subsequence", source: "LeetCode", url: "https://leetcode.com/problems/longest-increasing-subsequence/", level: "Medium", note: "" }
+        ]
+      },
+      {
+        title: "6. DAG & Longest Path DP",
+        subtitle: "Memoization or topological order over acyclic state graphs.",
+        items: [
+          { key: "ac-g", title: "G. Longest Path", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_g", level: "Core", note: "" },
+          { key: "lc-longest-increasing-path-matrix", title: "Longest Increasing Path in a Matrix", source: "LeetCode", url: "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/", level: "Hard", note: "DFS + memoization on an implicit DAG." }
+        ]
+      },
+      {
+        title: "7. Game Theory DP",
+        subtitle: "Winning/losing states, score difference, and optimal play.",
+        items: [
+          { key: "ac-k", title: "K. Stones", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_k", level: "Core", note: "" },
+          { key: "ac-l", title: "L. Deque", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_l", level: "Core", note: "" },
+          { key: "cs-1097", title: "Removal Game", source: "CSES", url: "https://cses.fi/problemset/task/1097", level: "", note: "" },
+          { key: "lc-stone-game", title: "Stone Game", source: "LeetCode", url: "https://leetcode.com/problems/stone-game/", level: "Medium", note: "" },
+          { key: "lc-stone-game-ii", title: "Stone Game II", source: "LeetCode", url: "https://leetcode.com/problems/stone-game-ii/", level: "Medium", note: "" },
+          { key: "lc-stone-game-iii", title: "Stone Game III", source: "LeetCode", url: "https://leetcode.com/problems/stone-game-iii/", level: "Hard", note: "" }
+        ]
+      },
+      {
+        title: "8. Interval & Partition DP",
+        subtitle: "dp[l][r], splitting intervals, and choosing the last operation.",
+        items: [
+          { key: "ac-n", title: "N. Slimes", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_n", level: "Core", note: "" },
+          { key: "cs-1744", title: "Rectangle Cutting", source: "CSES", url: "https://cses.fi/problemset/task/1744", level: "", note: "" },
+          { key: "lc-longest-palindromic-substring", title: "Longest Palindromic Substring", source: "LeetCode", url: "https://leetcode.com/problems/longest-palindromic-substring/", level: "Medium", note: "Can also be solved with expand-around-center or Manacher." },
+          { key: "lc-palindromic-substrings", title: "Palindromic Substrings", source: "LeetCode", url: "https://leetcode.com/problems/palindromic-substrings/", level: "Medium", note: "Can also be solved with expand-around-center." },
+          { key: "lc-burst-balloons", title: "Burst Balloons", source: "LeetCode", url: "https://leetcode.com/problems/burst-balloons/", level: "Hard", note: "" }
+        ]
+      },
+      {
+        title: "9. Tree DP & Independent Set",
+        subtitle: "Subtree aggregation and selecting non-adjacent vertices/elements.",
+        items: [
+          { key: "ac-p", title: "P. Independent Set", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_p", level: "Core", note: "" },
+          { key: "ac-v", title: "V. Subtree", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_v", level: "Core", note: "" },
+          { key: "lc-house-robber", title: "House Robber", source: "LeetCode", url: "https://leetcode.com/problems/house-robber/", level: "Medium", note: "Independent-set DP on a path." },
+          { key: "lc-house-robber-ii", title: "House Robber II", source: "LeetCode", url: "https://leetcode.com/problems/house-robber-ii/", level: "Medium", note: "Independent-set DP on a cycle." }
+        ]
+      },
+      {
+        title: "10. Bitmask & Subset DP",
+        subtitle: "Use a mask to represent selected elements, matching, or a frontier profile.",
+        items: [
+          { key: "ac-o", title: "O. Matching", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_o", level: "Core", note: "" },
+          { key: "ac-t", title: "T. Permutation", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_t", level: "Core", note: "" },
+          { key: "ac-u", title: "U. Grouping", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_u", level: "Core", note: "" },
+          { key: "cs-1653", title: "Elevator Rides", source: "CSES", url: "https://cses.fi/problemset/task/1653", level: "", note: "" },
+          { key: "cs-2181", title: "Counting Tilings", source: "CSES", url: "https://cses.fi/problemset/task/2181", level: "", note: "Profile DP / bitmask over grid boundary." }
+        ]
+      },
+      {
+        title: "11. Counting & Matrix DP",
+        subtitle: "Counting state transitions and fast matrix-based transitions.",
+        items: [
+          { key: "ac-r", title: "R. Walk", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_r", level: "Core", note: "Matrix exponentiation for large transition counts." },
+          { key: "cs-1633", title: "Dice Combinations", source: "CSES", url: "https://cses.fi/problemset/task/1633", level: "", note: "" },
+          { key: "cs-2413", title: "Counting Towers", source: "CSES", url: "https://cses.fi/problemset/task/2413", level: "", note: "" }
+        ]
+      },
+      {
+        title: "12. Probability & Expected Value DP",
+        subtitle: "Probability distributions and expected number of operations.",
+        items: [
+          { key: "ac-i", title: "I. Coins", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_i", level: "Core", note: "Probability DP: probability of getting more heads than tails." },
+          { key: "ac-j", title: "J. Sushi", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_j", level: "Core", note: "Expected-value DP with a self-dependent recurrence." }
+        ]
+      },
+      {
+        title: "13. Digit DP",
+        subtitle: "Position, tight/bound, and digit-property states.",
+        items: [
+          { key: "ac-s", title: "S. Digit Sum", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_s", level: "Core", note: "" },
+          { key: "cs-2220", title: "Counting Numbers", source: "CSES", url: "https://cses.fi/problemset/task/2220", level: "", note: "" }
+        ]
+      },
+      {
+        title: "14. DP Optimization & Scheduling",
+        subtitle: "Weighted intervals, range structures, and optimized transitions.",
+        items: [
+          { key: "ac-w", title: "W. Intervals", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_w", level: "Core", note: "Range updates and DP optimization." },
+          { key: "ac-x", title: "X. Tower", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_x", level: "Core", note: "Tower-building DP after ordering items." },
+          { key: "ac-z", title: "Z. Frog 3", source: "AtCoder DP", url: "https://atcoder.jp/contests/dp/tasks/dp_z", level: "Core", note: "Convex Hull Trick optimization." },
+          { key: "cs-1140", title: "Projects", source: "CSES", url: "https://cses.fi/problemset/task/1140", level: "", note: "" }
+        ]
+      },
+      {
+        title: "15. Bit Manipulation (Separate Track)",
+        subtitle: "XOR, bit counting, shifts, masks, and bitwise construction — not part of AtCoder DP A–Z.",
+        items: [
+          { key: "lc-single-number", title: "Single Number", source: "LeetCode", url: "https://leetcode.com/problems/single-number/", level: "Easy", note: "" },
+          { key: "lc-number-of-1-bits", title: "Number of 1 Bits", source: "LeetCode", url: "https://leetcode.com/problems/number-of-1-bits/", level: "Easy", note: "" },
+          { key: "lc-counting-bits", title: "Counting Bits", source: "LeetCode", url: "https://leetcode.com/problems/counting-bits/", level: "Easy", note: "" },
+          { key: "lc-add-binary", title: "Add Binary", source: "LeetCode", url: "https://leetcode.com/problems/add-binary/", level: "Easy", note: "" },
+          { key: "lc-reverse-bits", title: "Reverse Bits", source: "LeetCode", url: "https://leetcode.com/problems/reverse-bits/", level: "Easy", note: "" },
+          { key: "lc-missing-number", title: "Missing Number", source: "LeetCode", url: "https://leetcode.com/problems/missing-number/", level: "Easy", note: "" },
+          { key: "lc-sum-two-integers", title: "Sum of Two Integers", source: "LeetCode", url: "https://leetcode.com/problems/sum-of-two-integers/", level: "Medium", note: "" },
+          { key: "lc-reverse-integer", title: "Reverse Integer", source: "LeetCode", url: "https://leetcode.com/problems/reverse-integer/", level: "Medium", note: "" },
+          { key: "lc-bitwise-and-range", title: "Bitwise AND of Numbers Range", source: "LeetCode", url: "https://leetcode.com/problems/bitwise-and-of-numbers-range/", level: "Medium", note: "" },
+          { key: "lc-minimum-array-end", title: "Minimum Array End", source: "LeetCode", url: "https://leetcode.com/problems/minimum-array-end/", level: "Medium", note: "" }
+        ]
+      },
+      {
+        title: "16. Codeforces DP Practice (800–1600)",
+        subtitle: "CF-style state DP, greedy + DP, prefix/subarray DP, and probability. All selected problems are rated below 1700.",
+        items: [
+          { key: "cf-327a", title: "327A — Flipping Game", source: "Codeforces", url: "https://codeforces.com/problemset/problem/327/A", level: "1200", note: "Maximum-subarray / Kadane-style DP on the gain from flipping a segment." },
+          { key: "cf-189a", title: "189A — Cut Ribbon", source: "Codeforces", url: "https://codeforces.com/problemset/problem/189/A", level: "1300", note: "Classic unbounded-choice DP: maximize the number of pieces." },
+          { key: "cf-476b", title: "476B — Dreamoon and WiFi", source: "Codeforces", url: "https://codeforces.com/problemset/problem/476/B", level: "1300", note: "Probability distribution over possible positions; DP / combinatorics thinking." },
+          { key: "cf-698a", title: "698A — Vacations", source: "Codeforces", url: "https://codeforces.com/problemset/problem/698/A", level: "1400", note: "State DP: rest, contest, or sport; consecutive activity constraint." },
+          { key: "cf-1195c", title: "1195C — Basketball Exercise", source: "Codeforces", url: "https://codeforces.com/problemset/problem/1195/C", level: "1400", note: "Two-row DP; choose a value without selecting adjacent columns in the same row." },
+          { key: "cf-489c", title: "489C — Given Length and Sum of Digits", source: "Codeforces", url: "https://codeforces.com/problemset/problem/489/C", level: "1400", note: "Greedy construction with feasibility / DP-style digit-sum reasoning." },
+          { key: "cf-455a", title: "455A — Boredom", source: "Codeforces", url: "https://codeforces.com/problemset/problem/455/A", level: "1500", note: "Frequency compression transforms the problem into House Robber-style DP." },
+          { key: "cf-1272d", title: "1272D — Remove One Element", source: "Codeforces", url: "https://codeforces.com/problemset/problem/1272/D", level: "1500", note: "Increasing subarray DP with prefix and suffix states, allowing one deletion." },
+          { key: "cf-1389b", title: "1389B — Array Walk", source: "Codeforces", url: "https://codeforces.com/problemset/problem/1389/B", level: "1600", note: "State DP with number of left moves and the restriction on consecutive left moves." },
+          { key: "cf-1398c", title: "1398C — Good Subarrays", source: "Codeforces", url: "https://codeforces.com/problemset/problem/1398/C", level: "1600", note: "DP-tagged hybrid practice; the standard solution uses transformed prefix sums and frequency counting." }
+        ]
+      }
+    ];
+
     const STORAGE_KEY = 'dp-roadmap-tracker-v1';
-    console.log('Partial upload - full content follows');
+    const THEME_KEY = 'dp-roadmap-theme-v1';
+    const allProblems = groups.flatMap((g, gi) => g.items.map((item, ii) => ({ ...item, groupIndex: gi, itemIndex: ii })));
+    const solved = new Set();
+    const $ = (id) => document.getElementById(id);
+
+    function loadProgress() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        if (Array.isArray(raw)) raw.forEach(k => {
+          if (allProblems.some(p => p.key === k)) solved.add(k);
+        });
+      } catch (err) {
+        console.warn('Progress could not be read:', err);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...solved]));
+      } catch (err) {
+        console.warn('Progress could not be saved:', err);
+        alert('Could not save progress in this browser. Use Export to back up.');
+      }
+    }
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, ch =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])
+      );
+    }
+
+    function levelClass(level) {
+      const l = level.toLowerCase();
+      if (l === 'easy' || l === 'medium' || l === 'hard' || l === 'core') return l;
+      return '';
+    }
+
+    function render() {
+      const root = $('categories');
+      root.innerHTML = '';
+
+      groups.forEach((group, gi) => {
+        const details = document.createElement('details');
+        details.className = 'stage';
+        details.dataset.group = String(gi);
+        if (gi === 0) details.open = true;
+
+        const summary = document.createElement('summary');
+        summary.innerHTML = `
+          <span class="stage-number">${String(gi + 1).padStart(2, '0')}</span>
+          <span class="stage-heading">
+            <span class="stage-title">${esc(group.title)}</span>
+            <span class="stage-subtitle">${esc(group.subtitle)}</span>
+          </span>
+          <span class="stage-count" id="count-${gi}">0 / ${group.items.length}</span>
+          <span class="chevron">⌄</span>`;
+        details.appendChild(summary);
+
+        const list = document.createElement('div');
+        list.className = 'problem-list';
+
+        group.items.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'problem';
+          row.id = `problem-${item.key}`;
+          row.dataset.key = item.key;
+          row.dataset.group = String(gi);
+          row.dataset.search = `${item.title} ${item.source} ${item.level} ${group.title} ${group.subtitle}`.toLowerCase();
+
+          const checked = solved.has(item.key);
+          if (checked) row.classList.add('done');
+
+          const lc = levelClass(item.level);
+          const note = item.note
+            ? `<span class="note-dot" title="${esc(item.note)}" aria-label="Note available">i</span>`
+            : '';
+
+          row.innerHTML = `
+            <input type="checkbox" data-key="${esc(item.key)}" aria-label="Mark ${esc(item.title)} solved" ${checked ? 'checked' : ''}>
+            <div class="problem-main">
+              <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>
+              ${note}
+            </div>
+            <div class="badges">
+              <span class="pill">${esc(item.source)}</span>
+              ${item.level ? `<span class="pill ${lc}">${esc(item.level)}</span>` : ''}
+            </div>`;
+          list.appendChild(row);
+        });
+
+        details.appendChild(list);
+        root.appendChild(details);
+      });
+
+      renderHeatmap();
+      updateStats();
+      applyFilters();
+    }
+
+    function renderHeatmap() {
+      const map = $('heatmap');
+      map.innerHTML = '';
+
+      allProblems.forEach((item, idx) => {
+        const a = document.createElement('a');
+        a.href = `#problem-${item.key}`;
+        a.title = `${idx + 1}. ${item.title}${solved.has(item.key) ? ' — solved' : ''}`;
+        a.setAttribute('aria-label', `Jump to ${item.title}`);
+        if (solved.has(item.key)) a.classList.add('done');
+
+        a.addEventListener('click', (event) => {
+          event.preventDefault();
+          $('searchInput').value = '';
+          $('sourceFilter').value = 'all';
+          $('statusFilter').value = 'all';
+          applyFilters();
+          const target = document.getElementById(`problem-${item.key}`);
+          const stage = target?.closest('details');
+          if (stage) stage.open = true;
+          target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          target?.classList.add('focus-flash');
+          setTimeout(() => target?.classList.remove('focus-flash'), 900);
+        });
+
+        map.appendChild(a);
+      });
+    }
+
+    function updateStats() {
+      const total = allProblems.length;
+      const count = solved.size;
+      const remaining = total - count;
+      const pct = total ? Math.round((count / total) * 100) : 0;
+
+      $('solvedStat').textContent = count;
+      $('remainingStat').textContent = remaining;
+      $('percentStat').textContent = pct + '%';
+      $('totalStat').textContent = total;
+      $('progressText').textContent = `${count} / ${total} completed`;
+      $('progressFill').style.width = pct + '%';
+
+      groups.forEach((g, gi) => {
+        const n = g.items.filter(item => solved.has(item.key)).length;
+        const countEl = $(`count-${gi}`);
+        if (countEl) countEl.textContent = `${n} / ${g.items.length}`;
+      });
+
+      [...$('heatmap').children].forEach((cell, i) => {
+        const item = allProblems[i];
+        cell.classList.toggle('done', solved.has(item.key));
+        cell.title = `${i + 1}. ${item.title}${solved.has(item.key) ? ' — solved' : ''}`;
+      });
+    }
+
+    function onCheckboxChange(event) {
+      const box = event.target;
+      if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox' || !box.dataset.key) return;
+      if (box.checked) solved.add(box.dataset.key);
+      else solved.delete(box.dataset.key);
+      const row = box.closest('.problem');
+      row?.classList.toggle('done', box.checked);
+      saveProgress();
+      updateStats();
+      applyFilters();
+    }
+
+    $('categories').addEventListener('change', onCheckboxChange);
+
+    function applyFilters() {
+      const query = $('searchInput').value.trim().toLowerCase();
+      const source = $('sourceFilter').value;
+      const status = $('statusFilter').value;
+      let visible = 0;
+
+      document.querySelectorAll('.problem').forEach(row => {
+        const item = allProblems.find(p => p.key === row.dataset.key);
+        const matchQuery = !query || row.dataset.search.includes(query);
+        const matchSource = source === 'all' || item.source === source;
+        const isDone = solved.has(item.key);
+        const matchStatus = status === 'all' || (status === 'done' ? isDone : !isDone);
+        const show = matchQuery && matchSource && matchStatus;
+        row.hidden = !show;
+        if (show) visible++;
+      });
+
+      document.querySelectorAll('details.stage').forEach(stage => {
+        const rows = [...stage.querySelectorAll('.problem')];
+        const count = rows.filter(row => !row.hidden).length;
+        stage.hidden = count === 0;
+        if ((query || source !== 'all' || status !== 'all') && count) stage.open = true;
+      });
+
+      $('resultCount').textContent = `Showing ${visible} of ${allProblems.length} problems`;
+      $('emptyState').classList.toggle('show', visible === 0);
+    }
+
+    $('searchInput').addEventListener('input', applyFilters);
+    $('sourceFilter').addEventListener('change', applyFilters);
+    $('statusFilter').addEventListener('change', applyFilters);
+
+    $('resetBtn').addEventListener('click', () => {
+      if (!confirm('Reset all solved progress? This cannot be undone.')) return;
+      solved.clear();
+      saveProgress();
+      renderHeatmap();
+      updateStats();
+      document.querySelectorAll('.problem input[type="checkbox"]').forEach(box => {
+        box.checked = false;
+        box.closest('.problem')?.classList.remove('done');
+      });
+      applyFilters();
+    });
+
+    $('exportBtn').addEventListener('click', () => {
+      const payload = {
+        app: 'DP Roadmap Tracker',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        solved: [...solved]
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dp-roadmap-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $('importBtn').addEventListener('click', () => $('importFile').click());
+
+    $('importFile').addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const keys = Array.isArray(data) ? data : data.solved;
+        if (!Array.isArray(keys)) throw new Error('Invalid progress file');
+        solved.clear();
+        keys.forEach(key => {
+          if (allProblems.some(item => item.key === key)) solved.add(key);
+        });
+        saveProgress();
+        render();
+        alert(`Progress imported: ${solved.size} solved problem(s).`);
+      } catch (err) {
+        alert('This file is not a valid progress JSON.');
+      }
+      event.target.value = '';
+    });
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      $('themeBtn').textContent = theme === 'dark' ? '☀ Light' : '◐ Theme';
+      try { localStorage.setItem(THEME_KEY, theme); } catch {}
+    }
+
+    $('themeBtn').addEventListener('click', () =>
+      setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark')
+    );
+
+    try {
+      setTheme(
+        localStorage.getItem(THEME_KEY) ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      );
+    } catch {
+      setTheme('light');
+    }
+
+    loadProgress();
+    render();
   </script>
 </body>
 </html>
