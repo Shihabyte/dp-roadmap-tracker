@@ -752,7 +752,7 @@
         </div>
       </div>
       <div class="actions">
-                <button class="btn" id="expandBtn" type="button">Expand All</button>
+        <button class="btn" id="expandBtn" type="button">Expand All</button>
         <button class="btn" id="exportBtn" type="button">Export</button>
         <button class="btn" id="importBtn" type="button">Import</button>
         <input id="importFile" type="file" accept="application/json,.json" hidden>
@@ -1264,6 +1264,12 @@
       applyFilters();
     });
 
+    $('expandBtn').addEventListener('click', () => {
+  document.querySelectorAll('details.stage').forEach(stage => {
+    if (!stage.hidden) stage.open = true;
+  });
+});
+
     $('exportBtn').addEventListener('click', () => {
       const payload = {
         app: 'DP Roadmap Tracker',
@@ -1271,13 +1277,6 @@
         exportedAt: new Date().toISOString(),
         solved: [...solved]
       };
-
-          $('expandBtn').addEventListener('click', () => {
-  document.querySelectorAll('details.stage').forEach(stage => {
-    if (!stage.hidden) stage.open = true;
-  });
-});
-      
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
